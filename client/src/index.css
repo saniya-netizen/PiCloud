@@ -1,0 +1,476 @@
+/* ============================================================
+   Memory Vault – Global Styles
+   Soft emotional theme with clean centered layout
+   ============================================================ */
+
+/* ---------- Reset & Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  color: #eee;
+  min-height: 100vh;
+}
+
+a {
+  color: #a78bfa;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- App shell ---------- */
+.app-container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+}
+
+/* ---------- Navigation ---------- */
+.nav-bar {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 1rem 0;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.nav-bar a {
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+.nav-bar a:hover,
+.nav-bar a.active {
+  background: rgba(167, 139, 250, 0.2);
+  text-decoration: none;
+}
+
+/* ---------- Headings ---------- */
+h1 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 0.25rem;
+  background: linear-gradient(90deg, #a78bfa, #f472b6);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.tagline {
+  text-align: center;
+  color: #a5a0c4;
+  margin-bottom: 2rem;
+  font-style: italic;
+}
+h2 {
+  font-size: 1.35rem;
+  margin-bottom: 1rem;
+  color: #c4b5fd;
+}
+
+/* ---------- Card / Panel ---------- */
+.card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  backdrop-filter: blur(10px);
+}
+
+/* ---------- Form elements ---------- */
+label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+  color: #c4b5fd;
+  font-size: 0.9rem;
+}
+input[type="text"],
+input[type="date"],
+input[type="datetime-local"],
+textarea {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #eee;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+  outline: none;
+  transition: border 0.2s;
+}
+input:focus,
+textarea:focus {
+  border-color: #a78bfa;
+}
+textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+input[type="file"] {
+  margin-bottom: 1rem;
+  color: #bbb;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.6rem;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.2s;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn-primary {
+  background: linear-gradient(135deg, #7c3aed, #a78bfa);
+  color: #fff;
+}
+.btn-primary:hover {
+  box-shadow: 0 0 18px rgba(167, 139, 250, 0.45);
+}
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: #c4b5fd;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* ---------- Checkbox inline ---------- */
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.checkbox-row input[type="checkbox"] {
+  accent-color: #a78bfa;
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- Loading / Spinner ---------- */
+.loading-overlay {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid rgba(167, 139, 250, 0.25);
+  border-top-color: #a78bfa;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 1rem;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Vault Locked ---------- */
+.vault-locked {
+  text-align: center;
+  padding: 2rem;
+}
+.vault-locked .lock-icon {
+  font-size: 3.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- Countdown ---------- */
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+.countdown .unit {
+  background: rgba(167, 139, 250, 0.15);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  min-width: 64px;
+  text-align: center;
+}
+.countdown .unit .num {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #a78bfa;
+}
+.countdown .unit .label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: #a5a0c4;
+}
+
+/* ---------- Fade-in animation ---------- */
+.fade-in {
+  animation: fadeIn 1s ease forwards;
+  opacity: 0;
+}
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- Result sections ---------- */
+.result-section {
+  margin-top: 1.5rem;
+}
+.result-section h3 {
+  color: #f472b6;
+  margin-bottom: 0.4rem;
+}
+.result-section p,
+.result-section pre {
+  white-space: pre-wrap;
+  line-height: 1.65;
+  color: #ddd;
+}
+
+/* ---------- Image preview ---------- */
+.image-preview {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 0.75rem;
+}
+.image-preview img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid rgba(167, 139, 250, 0.3);
+}
+
+/* ---------- Error ---------- */
+.error-msg {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #fca5a5;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+/* ---------- Success ---------- */
+.success-msg {
+  background: rgba(34, 197, 94, 0.15);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: #86efac;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+/* ---------- Media in capsule ---------- */
+.capsule-media img,
+.capsule-media video,
+.capsule-media audio {
+  max-width: 100%;
+  border-radius: 12px;
+  margin-top: 0.75rem;
+}
+
+/* ---------- Utility ---------- */
+.mt-1 { margin-top: 0.5rem; }
+.mt-2 { margin-top: 1rem; }
+.mt-3 { margin-top: 1.5rem; }
+.text-center { text-align: center; }
+.text-muted { color: #a5a0c4; }
+
+/* ============================================================
+   Tab Bar
+   ============================================================ */
+.tab-bar {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+.tab-btn {
+  padding: 0.6rem 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #a5a0c4;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.tab-btn:hover {
+  background: rgba(167, 139, 250, 0.15);
+  color: #c4b5fd;
+}
+.tab-active {
+  background: linear-gradient(135deg, #7c3aed, #a78bfa);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 0 16px rgba(167, 139, 250, 0.35);
+}
+.tab-icon {
+  margin-right: 0.25rem;
+}
+
+/* ============================================================
+   Reminder Card & Items
+   ============================================================ */
+.reminder-card {
+  border: 1px solid rgba(251, 191, 36, 0.15);
+  background: rgba(251, 191, 36, 0.04);
+}
+.reminder-lookup {
+  margin-bottom: 1.25rem;
+}
+.reminder-body {
+  margin-top: 1.25rem;
+}
+.reminder-list {
+  margin-bottom: 1.25rem;
+}
+.reminder-list h3 {
+  color: #fbbf24;
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+}
+.reminder-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 0.65rem 0.85rem;
+  margin-bottom: 0.5rem;
+  transition: background 0.2s;
+}
+.reminder-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.reminder-item-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.reminder-date-badge {
+  font-size: 0.8rem;
+  color: #fbbf24;
+  font-weight: 600;
+}
+.reminder-msg-text {
+  font-size: 0.88rem;
+  color: #ddd;
+}
+.reminder-sent-badge {
+  font-size: 0.75rem;
+  color: #86efac;
+  font-weight: 600;
+}
+.btn-remove {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #fca5a5;
+  border-radius: 8px;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+.btn-remove:hover {
+  background: rgba(239, 68, 68, 0.3);
+}
+.add-reminder-form {
+  background: rgba(167, 139, 250, 0.06);
+  border: 1px solid rgba(167, 139, 250, 0.12);
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+.add-reminder-form h3 {
+  color: #c4b5fd;
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+}
+.view-reminder-list {
+  margin-top: 0.5rem;
+}
+
+/* ============================================================
+   AI Video Card & Progress
+   ============================================================ */
+.ai-video-card {
+  border: 1px solid rgba(244, 114, 182, 0.15);
+  background: rgba(244, 114, 182, 0.04);
+}
+.ai-video-btn {
+  font-size: 1rem;
+}
+.spinner-inline {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  vertical-align: middle;
+  margin-right: 0.4rem;
+}
+.ai-video-progress {
+  margin-top: 1rem;
+  text-align: center;
+}
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #7c3aed, #f472b6);
+  border-radius: 3px;
+  animation: progressAnim 8s ease-in-out forwards;
+}
+@keyframes progressAnim {
+  0% { width: 0%; }
+  50% { width: 65%; }
+  80% { width: 85%; }
+  100% { width: 95%; }
+}
+.ai-video-result {
+  margin-top: 1.25rem;
+}
+.ai-video-result h3 {
+  color: #f472b6;
+  margin-bottom: 0.5rem;
+}
